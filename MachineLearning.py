@@ -15,7 +15,8 @@ def capture_live_video(camera_index: int = 0) -> None:
                 raise RuntimeError("Could not read a frame from the webcam.")
 
             cv2.imshow("Live Webcam (press Q or Esc to quit)", frame)
-            if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
+            key = cv2.waitKey(1) & 0xFF
+            if key in (ord("q"), 27):
                 break
     finally:
         camera.release()
