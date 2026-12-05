@@ -8,7 +8,7 @@ Webcam live video
 
 Install OpenCV:/
 
-    pip install opencv-python
+    py -m pip install opencv-python
 
 Run the webcam preview:
 
