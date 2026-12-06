@@ -1,0 +1,3 @@
+[sensor calibration]
+sensor A = 10
+sensor B = 20
