@@ -42,6 +42,22 @@ result. Keep the camera and settings consistent with calibration, and use a
 dedicated lux meter when accurate measurements are required. The program does
 not extrapolate outside the calibrated range.
 
+LED glow detection
+------------------
+
+Run the live LED glow detector:
+
+    python Led_Detaction/Led_Detaction.py
+
+The default webcam index is 0. Green boxes mark compact bright spots that may
+be glowing LEDs. Press Q or Esc to quit. Use `--camera 1` to select another
+camera, `--threshold 200` to detect dimmer spots, or `--min-area 8` to ignore
+smaller spots.
+
+This is a brightness-based visual detector, not an LED classifier; reflections
+and other bright objects can also be marked. Camera exposure and lighting
+affect detection, so adjust the threshold for your scene.
+
 Radiometric thermal image
 -------------------------
 
