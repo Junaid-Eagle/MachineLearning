@@ -41,3 +41,37 @@ exposure, position, angle, and response to different light colors affect the
 result. Keep the camera and settings consistent with calibration, and use a
 dedicated lux meter when accurate measurements are required. The program does
 not extrapolate outside the calibrated range.
+
+Radiometric thermal image
+-------------------------
+
+For a live camera preview, run:
+
+    python ThermalImage/Thermal_Image.py
+
+Live camera mode is the default when no input file is provided; `--live` is
+also accepted. The default camera is index 0; use `--camera 1` for another
+device. Press S to save a PNG snapshot and Q or Esc to quit. This applies a
+pseudo-thermal color effect to the camera image only; it does not measure
+temperature. A regular webcam or a colorized preview cannot provide body
+temperature.
+
+Export a temperature matrix from your radiometric thermal camera as a numeric
+CSV file (comma-separated values) or a NumPy `.npy` file. Values must be
+per-pixel temperatures in degrees Celsius, not a colorized camera screenshot.
+Then run:
+
+    python ThermalImage/Thermal_Image.py path\to\temperature_frame.csv
+
+The program saves a colorized image beside the input and lets you select a
+region to report its mean and maximum surface temperature. For example:
+
+    python ThermalImage/Thermal_Image.py frame.csv --roi 20 15 40 30 --range 20 40
+
+Use `--no-display` to process without opening windows, or `--output result.png`
+to choose the output image path. A standard webcam or a thermal-camera preview
+image cannot provide radiometric temperatures; use data exported by the
+camera's radiometric software. Thermal surface readings are not clinical body
+temperature measurements and must not be used to diagnose fever. Follow the
+camera manufacturer's measurement guidance and use a clinical thermometer
+when body temperature matters.
