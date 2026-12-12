@@ -1,6 +1,15 @@
 import argparse
+from pathlib import Path
 
 import cv2
+
+
+def _write_sensor_status(sensor_file, led_detected):
+    led_status = "Blinked" if led_detected else "Not Blinked"
+    sensor_file.write_text(
+        f"[sensor]\nLED = {led_status}\n",
+        encoding="utf-8",
+    )
 
 
 def _detect_bright_spots(frame, brightness_threshold, minimum_area):
@@ -36,15 +45,37 @@ def detect_leds(camera_index=0, brightness_threshold=220, minimum_area=5):
         raise RuntimeError(f"Could not open webcam at index {camera_index}.")
 
     window_name = "LED Glow Detection"
+    current_threshold = brightness_threshold
+    sensor_file = Path(__file__).with_name("sensor.txt")
+    led_detected = False
+
+    def update_threshold(value):
+        nonlocal current_threshold
+        current_threshold = value
+
     try:
+        _write_sensor_status(sensor_file, led_detected)
+        cv2.namedWindow(window_name)
+        cv2.createTrackbar(
+            "Brightness threshold",
+            window_name,
+            brightness_threshold,
+            255,
+            update_threshold,
+        )
         while True:
             success, frame = camera.read()
             if not success:
                 raise RuntimeError("Could not read a frame from the webcam.")
 
             boxes = _detect_bright_spots(
-                frame, brightness_threshold, minimum_area
+                frame, current_threshold, minimum_area
             )
+            current_led_detected = bool(boxes)
+            if current_led_detected != led_detected:
+                led_detected = current_led_detected
+                _write_sensor_status(sensor_file, led_detected)
+
             for x, y, width, height in boxes:
                 cv2.rectangle(
                     frame, (x, y), (x + width - 1, y + height - 1), (0, 255, 0), 2
@@ -74,6 +105,27 @@ def detect_leds(camera_index=0, brightness_threshold=220, minimum_area=5):
                 0.7,
                 color,
                 2,
+                cv2.LINE_AA,
+            )
+            led_status = "Blinked" if led_detected else "Not Blinked"
+            cv2.putText(
+                frame,
+                f"LED = {led_status}",
+                (15, 60),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.6,
+                color,
+                2,
+                cv2.LINE_AA,
+            )
+            cv2.putText(
+                frame,
+                f"Brightness threshold: {current_threshold}",
+                (15, 90),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.6,
+                (255, 255, 255),
+                1,
                 cv2.LINE_AA,
             )
             cv2.putText(

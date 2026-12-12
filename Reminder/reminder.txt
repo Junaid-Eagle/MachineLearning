@@ -1,0 +1,7 @@
+# Edit each value, then run: python Reminder\WhatsApp.py
+# mobile_number must include country code, e.g. +14155552671
+# date uses YYYY-MM-DD and time uses 24-hour HH:MM (computer's local timezone)
+mobile_number= +919599698023
+date=2026-12-09
+time=01:38
+message=Hello Junaid
