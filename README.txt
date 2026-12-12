@@ -50,9 +50,12 @@ Run the live LED glow detector:
     python Led_Detaction/Led_Detaction.py
 
 The default webcam index is 0. Green boxes mark compact bright spots that may
-be glowing LEDs. Press Q or Esc to quit. Use `--camera 1` to select another
-camera, `--threshold 200` to detect dimmer spots, or `--min-area 8` to ignore
-smaller spots.
+be glowing LEDs. Adjust the live "Brightness threshold" slider in the preview
+to tune sensitivity (lower values detect dimmer spots). Press Q or Esc to quit.
+Use `--camera 1` to select another camera, `--threshold 200` to set the slider's
+starting value, or `--min-area 8` to ignore smaller spots.
+The preview and `Led_Detaction/sensor.txt` report `LED = Blinked` when a bright
+spot is detected, or `LED = Not Blinked` otherwise.
 
 This is a brightness-based visual detector, not an LED classifier; reflections
 and other bright objects can also be marked. Camera exposure and lighting
@@ -91,3 +94,28 @@ camera's radiometric software. Thermal surface readings are not clinical body
 temperature measurements and must not be used to diagnose fever. Follow the
 camera manufacturer's measurement guidance and use a clinical thermometer
 when body temperature matters.
+
+WhatsApp health check-in reminder
+---------------------------------
+
+`Reminder/WhatsApp.py` sends a health check-in reminder through the Twilio
+WhatsApp API using the settings in `Reminder/reminder.txt`. Edit the mobile
+number, date, time, and message fields in that file. Use a phone number in
+international E.164 format, a `YYYY-MM-DD` date, and a 24-hour `HH:MM` time.
+Times are interpreted in the computer's local timezone. The program uses only
+Python's standard library.
+Create a Twilio account and configure WhatsApp (the Twilio sandbox requires the
+recipient to join it). Set these environment variables in PowerShell, using
+your own Twilio credentials and sender number:
+
+    $env:TWILIO_ACCOUNT_SID = "your-account-sid"
+    $env:TWILIO_AUTH_TOKEN = "your-auth-token"
+    $env:TWILIO_WHATSAPP_FROM = "+14155238886"
+
+Run the reminder after editing the settings file:
+
+    python Reminder\WhatsApp.py
+
+The program must remain running until the scheduled time; stopping it cancels
+that reminder. WhatsApp messages may not be suitable for sensitive health
+information, so keep reminder text general.
